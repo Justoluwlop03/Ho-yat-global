@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Collection Catalog - Ho'yat Globals</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* LIGHT MODE BASE - Red & White Theme */
+        :root {
+            --bg: #ffffff;
+            --muted: #6b7280;
+            --accent: #d32f2f;
+            --accent-2: #f44336;
+            --card: #fff7f7;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: #111827;
+            font-family: 'Arial', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Fluid Typography */
+        html {
+            font-size: clamp(14px, 2vw, 16px);
+        }
+
+        h1 {
+            font-size: clamp(28px, 6vw, 48px);
+            line-height: 1.2;
+            margin: 0 0 16px 0;
+        }
+
+        h3 {
+            font-size: clamp(18px, 4vw, 24px);
+            margin: 0 0 clamp(16px, 3vw, 24px) 0;
+        }
+
+        h5 {
+            font-size: clamp(14px, 3vw, 18px);
+            margin: clamp(8px, 1.5vw, 12px) 0;
+        }
+
+        p {
+            font-size: clamp(13px, 2vw, 16px);
+            line-height: 1.6;
+            margin: clamp(8px, 1.5vw, 16px) 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #fff;
+            height: 60px;
+            padding: clamp(12px, 2vw, 18px) 0;
+            border-bottom: 1px solid #f1f1f1;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: box-shadow .25s ease;
+        }
+
+        .navbar .container {
+            padding: 0 clamp(12px, 3vw, 20px);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 8px 30px var(--shadow)
+        }
+
+        .navbar-brand {
+            color: var(--accent);
+            font-weight: 900;
+            font-size: clamp(16px, 4vw, 24px);
+            margin: 0;
+        }
+
+        .navbar-brand img {
+            width: clamp(35px, 7vw, 50px);
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 4px 8px;
+            font-size: 1.25rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .navbar-collapse {
+            transition: all .3s ease;
+        }
+
+        .navbar-nav {
+            gap: clamp(4px, 1vw, 8px);
+        }
+
+        .nav-link {
+            color: var(--muted) !important;
+            font-size: clamp(12px, 2vw, 15px);
+            padding: clamp(6px, 1vw, 8px) clamp(8px, 1.5vw, 12px) !important;
+            transition: all .25s ease;
+            border-radius: 6px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent) !important;
+            background: rgba(211, 47, 47, 0.05);
+            font-weight: 600;
+        }
+
+        .btn-login {
+            background: var(--accent);
+            color: white;
+            padding: clamp(7px, 1.2vw, 9px) clamp(12px, 2vw, 18px);
+            border-radius: 8px;
+            border: none;
+            font-size: clamp(11px, 1.8vw, 13px);
+            font-weight: 600;
+            text-decoration: none !important;
+            display: inline-block;
+            transition: all .3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(212, 47, 47, 0.18);
+            color: white;
+        }
+
+        /* Mobile Menu Adjustments */
+        @media (max-width: 991px) {
+            .navbar .container {
+                flex-wrap: nowrap;
+            }
+
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                border-bottom: 1px solid #f1f1f1;
+                padding: clamp(12px, 2vw, 16px) clamp(12px, 3vw, 20px);
+                margin-top: clamp(8px, 1.5vw, 12px);
+                border-radius: 0 0 12px 12px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                gap: clamp(2px, 1vw, 4px);
+                width: 100%;
+                margin-bottom: clamp(12px, 2vw, 16px);
+            }
+
+            .nav-link {
+                padding: clamp(8px, 1.5vw, 10px) clamp(10px, 2vw, 14px) !important;
+                font-size: clamp(13px, 2.2vw, 16px) !important;
+            }
+
+            .btn-login {
+                width: 100%;
+                text-align: center;
+                padding: clamp(8px, 1.5vw, 10px) clamp(12px, 2vw, 16px);
+            }
+        }
+
+        /* Large Desktop */
+        @media (min-width: 1400px) {
+            .navbar-brand {
+                font-size: clamp(18px, 3vw, 26px);
+            }
+
+            .nav-link {
+                font-size: clamp(13px, 1.8vw, 16px);
+                padding: 8px 14px !important;
+            }
+
+            .btn-login {
+                padding: 8px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .navbar {
+                min-height: 56px;
+            }
+
+            .navbar-brand {
+                font-size: clamp(14px, 3vw, 18px);
+            }
+
+            .nav-link {
+                font-size: clamp(12px, 2vw, 14px);
+            }
+        }
+
+        /* HERO */
+        .hero {
+            padding: clamp(40px, 8vw, 64px) clamp(12px, 3vw, 20px);
+            background: linear-gradient(180deg, #fff 0%, #fffefe 60%);
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            color: #111;
+        }
+
+        .hero .accent {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--muted);
+        }
+
+        /* Filter section */
+        .filter-section {
+            padding: clamp(20px, 3vw, 28px);
+            background: linear-gradient(180deg, var(--card), #fff);
+            border-radius: 12px;
+            margin-bottom: clamp(20px, 4vw, 32px);
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 2px solid #f3f3f3;
+            color: var(--muted);
+            padding: clamp(8px, 1.5vw, 10px) clamp(14px, 2.5vw, 18px);
+            border-radius: 8px;
+            font-size: clamp(12px, 1.8vw, 14px);
+            cursor: pointer;
+            transition: all .3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Car Grid */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 25vw, 280px), 1fr));
+            gap: clamp(16px, 3vw, 24px);
+            margin-bottom: clamp(32px, 6vw, 48px);
+        }
+
+        .car-card {
+            background: linear-gradient(180deg, #fff, #fff);
+            border-radius: 12px;
+            padding-bottom: 6px;
+            transition: transform .35s ease, box-shadow .35s ease;
+            border: 1px solid #f3f4f6;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px) rotate(-.5deg);
+            box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: clamp(120px, 30vw, 180px);
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+            transition: transform .45s ease;
+        }
+
+        .car-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .car-card-content {
+            padding: clamp(12px, 2vw, 16px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-card h5 {
+            margin: 0 0 clamp(6px, 1vw, 8px) 0;
+            color: #111827;
+        }
+
+        .car-card p {
+            font-size: clamp(12px, 1.8vw, 14px);
+            margin: clamp(4px, 1vw, 6px) 0;
+        }
+
+        .rating {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        .car-specs {
+            font-size: clamp(11px, 1.6vw, 13px);
+            color: var(--muted);
+            margin: clamp(8px, 1.5vw, 10px) 0;
+            display: flex;
+            gap: clamp(8px, 1.5vw, 12px);
+        }
+
+        .car-specs span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .price {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: clamp(13px, 2.2vw, 16px);
+            margin: auto 0 0 0;
+        }
+
+        .btn-shop {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: clamp(8px, 1.5vw, 10px) clamp(12px, 2vw, 16px);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            transition: all .3s ease;
+            margin-top: clamp(8px, 1.5vw, 12px);
+            font-size: clamp(12px, 1.8vw, 14px);
+        }
+
+        .btn-shop:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(212, 47, 47, 0.18);
+            color: white;
+        }
+
+        .text-muted {
+            color: var(--muted);
+        }
+
+        /* Sections padding */
+        section {
+            padding: clamp(32px, 8vw, 50px) clamp(12px, 3vw, 20px);
+        }
+
+        section .container {
+            padding: 0 clamp(0, 2vw, 12px);
+        }
+
+        footer {
+            padding: clamp(20px, 4vw, 28px) clamp(12px, 3vw, 20px);
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid #f3f3f3;
+            font-size: clamp(12px, 1.8vw, 14px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .catalog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 40vw, 200px), 1fr));
+            }
+
+            .filter-section {
+                overflow-x: auto;
+                display: flex;
+                gap: clamp(8px, 1.5vw, 10px);
+                padding: clamp(12px, 2vw, 16px);
+            }
+
+            .filter-btn {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .car-card h5 {
+                font-size: clamp(12px, 2vw, 14px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--  NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><img
+                    src="./freepik__hoyat-globals-logo-premium-red-car-silhouette-embl__58826.jpeg" alt="Logo"
+                    class="rounded-pill" width="60px"> Ho'yat Globals</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link">Fleet</a></li>
+                    <li class="nav-item"><a href="#catalog" class="nav-link active">Catalog</a></li>
+                    <li class="nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
+                </ul>
+
+                <a href="#" class="btn-login fw-bold">SHOP</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-aos="fade-up">Complete Car<br><span class="accent">Collection Catalog</span></h1>
+            <p class="text-muted" data-aos="fade-up" data-aos-delay="100">Browse our extensive collection of premium
+                vehicles. Filter by type, price, and more to find your perfect car.</p>
+        </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog">
+        <div class="container">
+            <!-- Filters -->
+            <div class="filter-section" data-aos="fade-up">
+                <div class="mb-3">
+                    <label class="d-block mb-2 fw-bold" style="color: #111827;">Filter by Type</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="filter-btn active" data-filter="all">All Vehicles</button>
+                        <button class="filter-btn" data-filter="sedan">Sedans</button>
+                        <button class="filter-btn" data-filter="suv">SUVs</button>
+                        <button class="filter-btn" data-filter="sports">Sports</button>
+                        <button class="filter-btn" data-filter="electric">Electric</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Grid -->
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Cars loaded dynamically from API -->
+            </div>
+            
+            <!-- Loading indicator -->
+            <div id="loadingSpinner" style="text-align: center; padding: 40px; display: none;">
+                <div class="spinner-border text-danger" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-muted mt-3">Loading vehicles...</p>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center">
+                <button class="btn"
+                    style="background:transparent;border:2px solid var(--accent);color:var(--accent);padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600;cursor:pointer">Load
+                    More Vehicles</button>
+            </div>
+        </div>
+    </section>
+
+    <!--  FOOTER -->
+    <footer>
+        &copy; 2025 Ho'yat Globals. All Rights Reserved. | <a href="index.html" style="color:var(--accent);text-decoration:none">Back
+            to Home</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: false,
+            mirror: true,
+            offset: 120
+        });
+
+        // Keep navbar shadow on scroll
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+        });
+
+        // Car data catalog
+        const carDatabase = {
+            sedan: {
+                names: ['Mercedes-Benz', 'BMW', 'Audi A6', 'Lexus', 'Tesla Model S', 'Jaguar', 'Porsche Panamera'],
+                searchQueries: ['sedan car', 'luxury sedan'],
+                transmissions: ['Auto', 'Auto', 'Auto', 'Auto', 'Auto'],
+                icons: ['🏎️']
+            },
+            suv: {
+                names: ['Range Rover', 'BMW X5', 'Audi Q7', 'Mercedes GLE', 'Lexus LX', 'Tesla Model X', 'Porsche Cayenne'],
+                searchQueries: ['luxury SUV', 'sport utility vehicle'],
+                transmissions: ['Auto', 'Auto', 'Auto', 'Auto', 'Auto'],
+                icons: ['🏎️']
+            },
+            sports: {
+                names: ['McLaren', 'Ferrari', 'Lamborghini', 'Corvette', 'Porsche 911', 'Chevrolet', 'Aston Martin'],
+                searchQueries: ['sports car', 'supercar'],
+                transmissions: ['Manual', 'Auto', 'Manual', 'Manual', 'Auto'],
+                icons: ['🏎️']
+            },
+            electric: {
+                names: ['Tesla Model 3', 'Nissan Leaf', 'BMW i4', 'Audi e-tron', 'Porsche Taycan', 'Lucid Air', 'Mustang Mach-E'],
+                searchQueries: ['electric car', 'EV car'],
+                transmissions: ['Auto', 'Auto', 'Auto', 'Auto', 'Auto'],
+                icons: ['⚡']
+            }
+        };
+
+        let allCars = [];
+        let carCounter = 0;
+
+        // Fetch cars from Pixabay API and populate catalog
+        async function fetchAndPopulateCars() {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const catalogGrid = document.getElementById('catalogGrid');
+            
+            loadingSpinner.style.display = 'block';
+            catalogGrid.innerHTML = '';
+
+            try {
+                // Use direct image URLs from reliable sources instead of API
+                // This ensures better performance and no API key issues
+                const carImages = {
+                    sedan: [
+                        { url: 'https://imgs.search.brave.com/ksa-UF0yR6For2PWmkDAUMpApukMP32WGjKTBpHMtbw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dmVsb2NpdHlqb3Vy/bmFsLmNvbS9pbWFn/ZXMvbmV3LzIwMjMv/ODg0LzgzOS9tYjIw/MjNzY2xhc3M4ODQx/MDE0MDVfNjAwLmpw/Zw', name: 'Luxury Sedan' },
+                        { url: 'https://imgs.search.brave.com/MVNWlz5iFJ18efJRXKGNNZJT8ogBO7C3pWDbjsLV-QI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dXNuZXdzLmNvbS9v/YmplY3QvaW1hZ2Uv/MDAwMDAxOGItZjc5/NC1kZmY4LWFkZWYt/ZmY5N2RhZGYwMDAw/LzI0LWJtdy1pNS1l/eHQxLmpwZz91cGRh/dGUtdGltZT0xNzAw/NjY1OTM5Njk4JnNp/emU9cmVzcG9uc2l2/ZTMwMCZmb3JtYXQ9/d2VicA', name: 'Premium Sedan' },
+                        { url: 'https://imgs.search.brave.com/g4jt5oUB-SI1G9o26_bDsCV7zldD7Ivswp_xAJQ_BrQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly91cGxv/YWRzLmF1ZGktbWVk/aWFjZW50ZXIuY29t/L3N5c3RlbS9wcm9k/dWN0aW9uL21lZGlh/LzEyNjg4OC9pbWFn/ZXMvNTQxMzhhNjI0/NzkzZGRhMGE3MTQw/MTMxZTRjYTUzZGRj/MjFlYWRiNS9BMjQ0/NzA2X3dlYl8yODgw/LmpwZz8xNzMyNjk2/MzIw', name: 'Executive Sedan' },
+                        { url: 'https://imgs.search.brave.com/4AOoWsOilEARr-MVj-00xzXDQaJptEiVu4RohRWhvQU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9sZXh1/c2VudGh1c2lhc3Qu/Y29tL2ltYWdlcy93/ZWJsb2cvMTctMDct/MDMtbGV4dXMtaXMt/Zi13b3JrLXZvc3Nl/bi04NTB4NDk2Lmpw/Zw', name: 'Modern Sedan' },
+                        { url: 'https://imgs.search.brave.com/wmTORtFCnE9bD9QoWw_bHCvD2Q1RAVKZ6naMVMGWZ0g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9lbGVj/dHJlay5jby93cC1j/b250ZW50L3VwbG9h/ZHMvc2l0ZXMvMy8y/MDI1LzAxL0pvZS1S/b2dhbi1UZXNsYS1N/b2RlbC1TLVBsYWlk/LVVQLWhlcm8ucG5n/P3c9MTYwMA', name: 'Sport Sedan' },
+                        { url: 'https://imgs.search.brave.com/GiYDK1aWKL40dHDJ4cdoKxBvkL0ZpZnl0kJecZtxdQ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAzLzY2LzE0LzQy/LzM2MF9GXzM2NjE0/NDI3N19iUEFDb09U/MG1jcXVNR1VUc3hR/eUhoaTdKUUcxSTZL/ai5qcGc', name: 'Elegant Sedan' }
+                    ],
+                    suv: [
+                        { url: 'https://imgs.search.brave.com/bBFWWPVaUViSjYt0a4mL9l4uSFSiCbIcDfhhquj1AmY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9kaS11/cGxvYWRzLXBvZDQ2/LmRlYWxlcmluc3Bp/cmUuY29tL2xhbmRy/b3Zlcm5hcGVydmls/bGUvdXBsb2Fkcy8y/MDIyLzA5L1Jhbmdl/LVJvdmVyLUV2b3F1/ZV81MDB4MzMxLmpw/Zw', name: 'Luxury SUV' },
+                        { url: 'https://imgs.search.brave.com/5jqDdD5jVfWHNROWAxXl_-OgpbYbkp_xh7jfvBCWKmA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL210Zy1wcm9k/LzY1OWY0MmVkMjUw/MDE3MDAwODVjOWRj/OS8yMDI0LWJtdy14/NS01LmpwZz93PTc2/OCZ3aWR0aD03Njgm/cT03NSZmb3JtYXQ9/d2VicA', name: 'Premium SUV' },
+                        { url: 'https://imgs.search.brave.com/67v0z_prRMkx5o3FEnxW-Dv7USVzS4uvaPRI1zORN1s/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL2htZy1wcm9k/L2ltYWdlcy8yMDI0/LWF1ZGktcTctMTAz/LTY0OTVlZGFhZThm/YzIuanBnP2Nyb3A9/MC42NDF4dzowLjU4/OHhoOzAuMTEyeHcs/MC4yNjB4aCZyZXNp/emU9OTgwOio', name: 'Sport SUV' },
+                        { url: 'https://imgs.search.brave.com/KGZgyGYlkrxGgDjGOicc-xD8SHZAIgBc726KOzgwars/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL2htZy1wcm9k/L2ltYWdlcy8yMDI0/LW1lcmNlZGVzLWJl/bnotZ2xlNDUwZS0x/MDEtNjQzNzAyZjc4/NTE1OC5qcGc_Y3Jv/cD0wLjYyMnh3OjAu/NTI1eGg7MC4zMjF4/dywwLjM3OXhoJnJl/c2l6ZT0xMjAwOio', name: 'Executive SUV' },
+                        { url: 'https://imgs.search.brave.com/UqJHOhhVFPxMq_8BmbmWuVTJDxPaVKXBXsTtw2MiocI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dmVsb2NpdHlqb3Vy/bmFsLmNvbS9pbWFn/ZXMvbmV3LzIwMjMv/ODg0LzgzOS9seDIw/MjNseDg4NDEwMDY0/OF82MDAuanBn', name: 'Compact SUV' },
+                        { url: 'https://imgs.search.brave.com/_s2_P0484dCWQa1CWkbTR_8lpWbtGFUOh9Q50sz__Ss/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMwLmNhcmJ1enpp/bWFnZXMuY29tL3dv/cmRwcmVzcy93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyNC8xMi90/ZXNsYS1tb2RlbC14/LXJlYXIuanBnP3E9/NDkmZml0PWNyb3Am/dz04MjUmZHByPTI', name: 'Family SUV' }
+                    ],
+                    sports: [
+                        { url: 'https://imgs.search.brave.com/CvpGPp2HGtqldRyVHGmSDZrPW_NZmEB-aR1SjrarI_g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dGhlZHJpdmUuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDIy/LzA2LzE0L0Jhc2Vt/LVdhc2VmLWRyaXZp/bmctdGhlLTIwMjMt/TWNMYXJlbi1BcnR1/cmFfMy5qcGc_cXVh/bGl0eT04NSZ3PTc2/OA', name: 'High-Performance' },
+                        { url: 'https://imgs.search.brave.com/gXHzaFAZTRY1MG53mvkWBeHdaf8B01iokKJ7Jw_IjBQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL2htZy1wcm9k/L2ltYWdlcy8yMDI0/LWZlcnJhcmktc2Y5/MC14eC1zdHJhZGFs/ZS0xMDktNjU0YTY2/OGZjNzFhMy5qcGc_/Y3JvcD0wLjU4Mnh3/OjAuNDkweGg7MC4y/MDR4dywwLjM3M3ho/JnJlc2l6ZT03MDA6/Kg', name: 'Racing Sports' },
+                        { url: 'https://imgs.search.brave.com/La0SfXbGQgMBcrvCMIAddS5-ByZBKXoFtIk7dAjm3XA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c3VwZXJjYXJzLm5l/dC9ibG9nL3dwLWNv/bnRlbnQvdXBsb2Fk/cy8yMDI0LzAzLzIw/MjMtTGFtYm9yZ2hp/bmktVXJ1cy1QZXJm/b3JtYW50ZS0yLTE0/MjF4Nzk5LTEtNzcw/eDQzMy5qcGc', name: 'Power Sports' },
+                        { url: 'https://imgs.search.brave.com/NCBK8M1KMX5o6fzrPy4gdf_78GeCED6RFCK13PM8uqU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/Y2hldnJvbGV0YXJh/YmlhLmNvbS9jb250/ZW50L2RhbS9jaGV2/cm9sZXQvbWlkZGxl/LWVhc3QvbWFzdGVy/L2VuZ2xpc2gvaW5k/ZXgvcGVyZm9ybWFu/Y2UvMjAyMi1jb3J2/ZXR0ZS9nYWxsZXJ5/LzIwMjItY29ydmV0/dGUtZXh0LWdhbC0x/MS5wbmc_aW13aWR0/aD02NTA', name: 'Super Sports' },
+                        { url: 'https://imgs.search.brave.com/IEdCIl2SsgJtMMKD46HnXySpqmKrg7YQML-LpX0w1KU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c3R1dHRjYXJzLmNv/bS93cC1jb250ZW50/L3VwbG9hZHMvMjAy/NC8xMi9Qb3JzY2hl/LVNlaW5mZWxkLTkx/MS0xMi03NzB4NTEz/LmpwZw', name: 'Track Beast' },
+                        { url: 'https://imgs.search.brave.com/Nr6Q-iqUKzZLasrTj6XT5TY9hHUHw-3788Fk4jd0bQ4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvNDg5/NTE3OTIyL3Bob3Rv/L2NoZXZyb2xldC1j/YW1hcm8uanBnP3M9/NjEyeDYxMiZ3PTAm/az0yMCZjPTI2aEwz/RWhJSV9CQTlQZjc5/X3FnbTJEbTRlbE9t/UWI4blZZakt6VWtw/elk9', name: 'Turbo Sports' }
+                    ],
+                    electric: [
+                        { url: 'https://imgs.search.brave.com/wGM6qsNR6_6lW-lh12Naa9k32aVu3eQ6meq7QgOTGL4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL210Zy1wcm9k/LzY1YTRhMWM1MDFm/OTc0MDAwOGQ3NDg2/My8wMTQtMjAyMy10/ZXNsYS1tb2RlbC0z/LmpwZz93PTc2OCZ3/aWR0aD03NjgmcT03/NSZmb3JtYXQ9d2Vi/cA', name: 'Electric Sedan' },
+                        { url: 'https://imgs.search.brave.com/DZmdqIZf5sx81rMKUdM7JkyHFTDmAs89D2ZajrOideQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dG9wZ2Vhci5jb20v/c2l0ZXMvZGVmYXVs/dC9maWxlcy8yMDI1/LzA5L0RTQ0YzMDEz/LmpwZw', name: 'EV Coupe' },
+                        { url: 'https://imgs.search.brave.com/bIUfqOFUo0sSUGwfjjQgvNQFWDa9IC5F8OiSYM11gQg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuYXV0b3guY29t/L3VwbG9hZHMvMjAy/Mi8wNi9CTVctaTQt/UmlnaHQtUmVhci1U/aHJlZS1RdWFydGVy/MTEtNTAweDI2MS5q/cGc', name: 'Tesla Style' },
+                        { url: 'https://imgs.search.brave.com/Eewm_ZOt5STAMRSMZleDVVpDcGt4c8RY8ZJUgtPRdfA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL2htZy1wcm9k/L2ltYWdlcy8yMDI1/LWF1ZGktYTYtZS10/cm9uLTEzMi02NmE5/MDYzOWUzMDQwLmpw/Zz9jcm9wPTAuNTQ0/eHc6MC40NTl4aDsw/LjE1NXh3LDAuMjcw/eGgmcmVzaXplPTEy/MDA6Kg', name: 'Future EV' },
+                        { url: 'https://imgs.search.brave.com/43ylrYtbShJoTEqc4uI2QQdjBu17VpFSDrgvucZrULw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMxLnRvcHNwZWVk/aW1hZ2VzLmNvbS93/b3JkcHJlc3Mvd3At/Y29udGVudC91cGxv/YWRzLzIwMjQvMDIv/MjAyNS1wb3JzY2hl/LXRheWNhbi0zLmpw/Zw', name: 'Smart Electric' },
+                        { url: 'https://imgs.search.brave.com/gLNyya1_9za6jEZBoe_q5osgZwZyu4BL3lMj0gRods4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL210Zy1wcm9k/LzY3YzIyMmQ2MDAx/NDViMDAwODY5Yjlm/OC8xLTIwMjUtbHVj/aWQtYWlyLWZyb250/LXZpZXcuanBnP3c9/NzY4JndpZHRoPTc2/OCZxPTc1JmZvcm1h/dD13ZWJw', name: 'Green Power' }
+                    ]
+                };
+
+                // Create car objects
+                for (const [category, images] of Object.entries(carImages)) {
+                    images.forEach((img, index) => {
+                        const carData = carDatabase[category];
+                        const rating = (4.5 + Math.random() * 0.5).toFixed(1);
+                        const year = 2023 + (index % 2);
+                        const transmission = carData.transmissions[index % carData.transmissions.length];
+                        const specs = category === 'electric' 
+                            ? `${carData.icons[0]} ${year} | 🔋 ${450 + (index * 20)}km`
+                            : `${carData.icons[0]} ${year} | ⚙️ ${transmission}`;
+
+                        allCars.push({
+                            id: carCounter++,
+                            category: category,
+                            name: carData.names[index % carData.names.length] || img.name,
+                            image: img.url,
+                            rating: rating,
+                            specs: specs,
+                            specs1: category === 'electric' ? `⚡ ${year}` : `🏎️ ${year}`,
+                            specs2: category === 'electric' ? `🔋 ${450 + (index * 20)}km` : `⚙️ ${transmission}`
+                        });
+                    });
+                }
+
+                // Render all cars
+                renderCars(allCars);
+                setupFilterFunctionality();
+                
+            } catch (error) {
+                console.error('Error loading car data:', error);
+                catalogGrid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px;grid-column:1/-1;">Error loading vehicles. Please refresh the page.</p>';
+            }
+
+            loadingSpinner.style.display = 'none';
+        }
+
+        // Render cars in the grid
+        function renderCars(cars) {
+            const catalogGrid = document.getElementById('catalogGrid');
+            catalogGrid.innerHTML = '';
+
+            cars.forEach((car, index) => {
+                const delay = (index % 6) * 50;
+                const carHTML = `
+                    <div class="car-item" data-category="${car.category}" data-aos="zoom-in" data-aos-delay="${delay}">
+                        <div class="car-card">
+                            <img src="${car.image}" alt="${car.name}" onerror="this.src='https://via.placeholder.com/500x400?text=${car.category}'">
+                            <div class="car-card-content">
+                                <h5>${car.name}</h5>
+                                <p class="rating">⭐ ${car.rating}</p>
+                                <div class="car-specs">
+                                    <span>${car.specs1}</span>
+                                    <span>${car.specs2}</span>
+                                </div>
+                                <a href="#" class="btn-shop">VIEW DETAILS</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                catalogGrid.innerHTML += carHTML;
+            });
+
+            // Reinitialize AOS for new elements
+            if (window.AOS) {
+                AOS.refresh();
+            }
+        }
+
+        // Setup filter functionality
+        function setupFilterFunctionality() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const carItems = document.querySelectorAll('.car-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    carItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            setTimeout(() => item.style.opacity = '1', 10);
+                        } else {
+                            item.style.opacity = '0';
+                            setTimeout(() => item.style.display = 'none', 300);
+                        }
+                    });
+                });
+            });
+
+            carItems.forEach(item => {
+                item.style.transition = 'opacity 0.3s ease';
+                item.style.opacity = '1';
+            });
+        }
+
+        // Load cars when page loads
+        document.addEventListener('DOMContentLoaded', fetchAndPopulateCars);
+    </script>
+
+</body>
+
+</html>

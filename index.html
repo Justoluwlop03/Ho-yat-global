@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ho'yat Globals - Drive The Future</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* LIGHT MODE BASE */
+        :root {
+            --bg: #ffffff;
+            --muted: #6b7280;
+            --accent: #d32f2f;
+            --accent-2: #f44336;
+            --card: #fff7f7;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: #111827;
+            font-family: 'Arial', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Fluid Typography */
+        html {
+            font-size: clamp(14px, 2vw, 16px);
+        }
+
+        h1 {
+            font-size: clamp(28px, 6vw, 48px);
+            line-height: 1.2;
+            margin: 0 0 16px 0;
+        }
+
+        h3 {
+            font-size: clamp(18px, 4vw, 24px);
+            margin: 0 0 clamp(16px, 3vw, 24px) 0;
+        }
+
+        h5 {
+            font-size: clamp(14px, 3vw, 18px);
+            margin: clamp(8px, 1.5vw, 12px) 0;
+        }
+
+        p {
+            font-size: clamp(13px, 2vw, 16px);
+            line-height: 1.6;
+            margin: clamp(8px, 1.5vw, 16px) 0;
+        }
+
+        /* NOTE ribbon */
+        .note-ribbon {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff;
+            padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 16px);
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: clamp(11px, 1.8vw, 13px);
+            box-shadow: 0 8px 24px rgba(211, 47, 47, 0.18);
+            z-index: 2000;
+            transform-origin: left top;
+            animation: notePulse 2.6s infinite ease-in-out;
+            white-space: nowrap;
+        }
+
+        @keyframes notePulse {
+            0% {
+                transform: translateY(0) scale(1)
+            }
+
+            50% {
+                transform: translateY(-3px) scale(1.02)
+            }
+
+            100% {
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #fff;
+            min-height: 60px;
+            padding: clamp(10px, 2vw, 16px) 0;
+            border-bottom: 1px solid #f1f1f1;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: all .25s ease;
+        }
+
+        .navbar .container {
+            padding: 0 clamp(12px, 3vw, 20px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 8px 30px var(--shadow);
+            padding: clamp(8px, 1.5vw, 12px) 0;
+        }
+
+        .navbar-brand {
+            color: var(--accent);
+            font-weight: 900;
+            font-size: clamp(16px, 3.5vw, 24px);
+            margin: 0;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: clamp(4px, 1vw, 8px);
+        }
+
+        .navbar-brand img {
+            width: clamp(35px, 7vw, 50px);
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 4px 8px;
+            font-size: 1.25rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .navbar-collapse {
+            transition: all .3s ease;
+        }
+
+        .navbar-nav {
+            gap: clamp(4px, 1vw, 8px);
+        }
+
+        .nav-link {
+            color: var(--muted) !important;
+            font-size: clamp(12px, 2vw, 15px);
+            padding: clamp(6px, 1vw, 8px) clamp(8px, 1.5vw, 12px) !important;
+            transition: all .25s ease;
+            border-radius: 6px;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+            background: rgba(211, 47, 47, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--accent) !important;
+            font-weight: 600;
+        }
+
+        .btn-login {
+            background: var(--accent);
+            color: white;
+            padding: clamp(7px, 1.2vw, 9px) clamp(12px, 2vw, 18px);
+            border-radius: 8px;
+            border: none;
+            font-size: clamp(11px, 1.8vw, 13px);
+            font-weight: 600;
+            text-decoration: none !important;
+            display: inline-block;
+            transition: all .3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(212, 47, 47, 0.18);
+            color: white;
+        }
+
+        /* Mobile Menu Adjustments */
+        @media (max-width: 991px) {
+            .navbar .container {
+                flex-wrap: nowrap;
+            }
+
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                border-bottom: 1px solid #f1f1f1;
+                padding: clamp(12px, 2vw, 16px) clamp(12px, 3vw, 20px);
+                margin-top: clamp(8px, 1.5vw, 12px);
+                border-radius: 0 0 12px 12px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                gap: clamp(2px, 1vw, 4px);
+                width: 100%;
+                margin-bottom: clamp(12px, 2vw, 16px);
+            }
+
+            .nav-link {
+                padding: clamp(8px, 1.5vw, 10px) clamp(10px, 2vw, 14px) !important;
+                font-size: clamp(13px, 2.2vw, 16px) !important;
+            }
+
+            .btn-login {
+                width: 100%;
+                text-align: center;
+                padding: clamp(8px, 1.5vw, 10px) clamp(12px, 2vw, 16px);
+            }
+        }
+
+        /* Large Desktop */
+        @media (min-width: 1400px) {
+            .navbar-brand {
+                font-size: clamp(18px, 3vw, 26px);
+            }
+
+            .nav-link {
+                font-size: clamp(13px, 1.8vw, 16px);
+                padding: 8px 14px !important;
+            }
+
+            .btn-login {
+                padding: 8px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .navbar {
+                min-height: 56px;
+            }
+
+            .navbar-brand {
+                font-size: clamp(14px, 3vw, 18px);
+            }
+
+            .nav-link {
+                font-size: clamp(12px, 2vw, 14px);
+            }
+        }
+
+        /* HERO */
+        .hero {
+            padding: clamp(40px, 8vw, 64px) clamp(12px, 3vw, 20px);
+            background: linear-gradient(180deg, #fff 0%, #fffefe 60%);
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            color: #111;
+        }
+
+        .hero .accent {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--muted);
+        }
+
+        .hero .btn {
+            font-size: clamp(12px, 2vw, 14px);
+            padding: clamp(8px, 1.5vw, 10px) clamp(14px, 2.5vw, 20px);
+            width: auto;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        /* subtle float animation for hero image */
+        .floaty {
+            animation: floaty 6s ease-in-out infinite
+        }
+
+        @keyframes floaty {
+            0% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+
+            100% {
+                transform: translateY(0)
+            }
+        }
+
+        .floaty img {
+            max-width: 100%;
+            height: auto;
+            width: clamp(200px, 80vw, 320px);
+        }
+
+        /* Feature boxes */
+        .feature-box {
+            background: linear-gradient(180deg, var(--card), #fff);
+            padding: clamp(16px, 3vw, 22px);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px var(--shadow);
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-box img {
+            width: clamp(40px, 8vw, 50px);
+            height: auto;
+        }
+
+        /* CAR CATALOG LAYOUT */
+        .catalog-wrapper {
+            display: flex;
+            gap: clamp(12px, 2vw, 18px);
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* Side catalog - vertical scroller */
+        .side-catalog {
+            width: clamp(100px, 15vw, 120px);
+            max-height: clamp(300px, 50vh, 520px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: clamp(8px, 1.5vw, 10px);
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #f3f3f3;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .side-catalog .cat-item {
+            padding: clamp(8px, 1.5vw, 10px);
+            border-radius: 10px;
+            margin-bottom: clamp(6px, 1vw, 8px);
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1vw, 8px);
+            font-size: clamp(11px, 1.8vw, 13px);
+            transition: all .25s ease;
+            white-space: nowrap;
+        }
+
+        .side-catalog .cat-item img {
+            width: clamp(28px, 5vw, 36px);
+            height: clamp(28px, 5vw, 36px);
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .side-catalog .cat-item:hover {
+            background: rgba(212, 47, 47, 0.06);
+            color: var(--accent);
+            transform: translateX(6px);
+        }
+
+        .side-catalog .cat-item.active {
+            background: linear-gradient(90deg, rgba(212, 47, 47, 0.08), rgba(244, 67, 54, 0.03));
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* custom scrollbar for side catalog */
+        .side-catalog::-webkit-scrollbar {
+            width: clamp(6px, 1vw, 10px);
+        }
+
+        .side-catalog::-webkit-scrollbar-track {
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        .side-catalog::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            border-radius: 10px;
+        }
+
+        /* catalog display area */
+        .catalog-display {
+            flex: 1;
+            overflow: hidden;
+            border-radius: 12px;
+            min-height: clamp(300px, 50vh, 520px);
+            min-width: 100%;
+        }
+
+        .catalog-track {
+            display: flex;
+            transition: transform .7s cubic-bezier(.22, .9, .37, 1);
+        }
+
+        .catalog-panel {
+            min-width: 100%;
+            padding: clamp(12px, 2vw, 18px);
+            background: linear-gradient(180deg, #fff, #fffefc);
+        }
+
+        .car-card {
+            background: linear-gradient(180deg, #fff, #fff);
+            border-radius: 12px;
+            padding-bottom: 6px;
+            transition: transform .35s ease, box-shadow .35s ease;
+            border: 1px solid #f3f4f6;
+            overflow: hidden;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px) rotate(-.5deg);
+            box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: clamp(120px, 30vw, 180px);
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+            transition: transform .45s ease;
+        }
+
+        .car-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .car-card h5 {
+            margin: clamp(8px, 1.5vw, 12px) 0 0 0;
+        }
+
+        .car-card p {
+            font-size: clamp(12px, 1.8vw, 14px);
+            margin: clamp(4px, 1vw, 8px) 0;
+        }
+
+        .rating {
+            color: #f59e0b;
+        }
+
+        /* Contact Section Styles */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(16px, 2.5vw, 24px);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: clamp(12px, 2vw, 18px);
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: clamp(44px, 6vw, 56px);
+            height: clamp(44px, 6vw, 56px);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(20px, 3vw, 24px);
+            flex-shrink: 0;
+            transition: transform .3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .contact-details h6 {
+            margin: 0 0 clamp(4px, 0.8vw, 6px) 0;
+            font-size: clamp(12px, 1.8vw, 14px);
+            color: var(--muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-details p {
+            margin: 0;
+            font-size: clamp(13px, 2vw, 16px);
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(8px, 1.5vw, 12px);
+            margin-top: clamp(16px, 2.5vw, 24px);
+            padding-top: clamp(16px, 2.5vw, 24px);
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .contact-link-btn {
+            flex: 1;
+            min-width: clamp(120px, 45%, 150px);
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: clamp(10px, 1.8vw, 12px) clamp(12px, 2vw, 16px);
+            font-size: clamp(11px, 1.8vw, 13px);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all .3s ease;
+            cursor: pointer;
+        }
+
+        .contact-link-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(211, 47, 47, 0.18);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-link-btn {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .contact-item {
+                flex-wrap: wrap;
+            }
+
+            .contact-details {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* Testimonials/Feedback Section */
+        .feedback-wrapper {
+            display: flex;
+            gap: clamp(12px, 2vw, 18px);
+            align-items: flex-start;
+            flex-wrap: wrap;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: clamp(8px, 1.5vw, 12px);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .feedback-wrapper::-webkit-scrollbar {
+            height: clamp(6px, 1vw, 10px);
+        }
+
+        .feedback-wrapper::-webkit-scrollbar-track {
+            background: #f3f3f3;
+            border-radius: 10px;
+        }
+
+        .feedback-wrapper::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+            border-radius: 10px;
+        }
+
+        .feedback-card {
+            flex: 0 0 clamp(280px, 45vw, 380px);
+            background: linear-gradient(180deg, #fff, var(--card));
+            border-radius: 12px;
+            padding: clamp(16px, 2.5vw, 24px);
+            box-shadow: 0 6px 18px var(--shadow);
+            border: 1px solid #f3f4f6;
+            transition: transform .35s ease, box-shadow .35s ease;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(12px, 2vw, 16px);
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(17, 24, 39, 0.12);
+        }
+
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 2vw, 16px);
+        }
+
+        .feedback-avatar {
+            width: clamp(48px, 8vw, 56px);
+            height: clamp(48px, 8vw, 56px);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: clamp(20px, 3vw, 28px);
+            color: white;
+            font-weight: bold;
+        }
+
+        .feedback-info h5 {
+            margin: 0 0 clamp(4px, 0.8vw, 6px) 0;
+            color: #111827;
+        }
+
+        .feedback-title {
+            font-size: clamp(11px, 1.8vw, 13px);
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .feedback-rating {
+            color: #f59e0b;
+            font-size: clamp(13px, 2vw, 15px);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .feedback-text {
+            font-size: clamp(12px, 1.8vw, 14px);
+            color: #374151;
+            line-height: 1.6;
+            margin: 0;
+            flex: 1;
+        }
+
+        .feedback-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(11px, 1.6vw, 12px);
+            color: var(--muted);
+            padding-top: clamp(8px, 1.5vw, 12px);
+            border-top: 1px solid #f3f4f6;
+        }
+
+        /* Sections padding */
+        section {
+            padding: clamp(32px, 8vw, 50px) clamp(12px, 3vw, 20px);
+        }
+
+        section .container {
+            padding: 0 clamp(0, 2vw, 12px);
+        }
+
+        footer {
+            padding: clamp(20px, 4vw, 28px) clamp(12px, 3vw, 20px);
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid #f3f3f3;
+            font-size: clamp(12px, 1.8vw, 14px);
+        }
+
+        /* RESPONSIVE BREAKPOINTS */
+
+        /* Extra Small Mobile (320px - 480px) */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: clamp(22px, 5vw, 32px);
+                margin-bottom: clamp(12px, 2vw, 16px);
+            }
+
+            h3 {
+                font-size: clamp(16px, 3.5vw, 20px);
+                margin-bottom: clamp(12px, 2vw, 16px);
+            }
+
+            h5 {
+                font-size: clamp(13px, 2.8vw, 16px);
+            }
+
+            p {
+                font-size: clamp(12px, 1.8vw, 14px);
+                line-height: 1.5;
+            }
+
+            .note-ribbon {
+                top: 8px;
+                left: 8px;
+                right: 8px;
+                width: auto;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: calc(100% - 16px);
+                font-size: clamp(10px, 1.6vw, 12px);
+            }
+
+            .hero {
+                padding: clamp(24px, 5vw, 32px) clamp(12px, 3vw, 16px);
+            }
+
+            .hero h1 {
+                margin-bottom: clamp(12px, 2vw, 16px);
+            }
+
+            .hero .row>div {
+                margin-bottom: clamp(16px, 3vw, 20px);
+            }
+
+            .hero .btn {
+                width: 100%;
+                margin-bottom: clamp(8px, 1.5vw, 10px) !important;
+                font-size: clamp(11px, 1.8vw, 13px);
+                padding: clamp(8px, 1.5vw, 10px) clamp(12px, 2vw, 14px) !important;
+            }
+
+            .floaty img {
+                width: clamp(160px, 70vw, 240px);
+            }
+
+            section {
+                padding: clamp(20px, 5vw, 28px) clamp(12px, 2.5vw, 16px);
+            }
+
+            .feature-box {
+                padding: clamp(12px, 2vw, 16px);
+            }
+
+            .feature-box img {
+                width: clamp(32px, 6vw, 40px);
+            }
+
+            .side-catalog {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+                overflow-y: hidden;
+                max-height: auto;
+                padding: clamp(6px, 1.5vw, 8px);
+                margin-bottom: clamp(12px, 2vw, 16px);
+            }
+
+            .side-catalog .cat-item {
+                flex: 0 0 auto;
+                margin-bottom: 0;
+                margin-right: clamp(6px, 1.5vw, 8px);
+                padding: clamp(6px, 1vw, 8px);
+                font-size: clamp(10px, 1.6vw, 12px);
+            }
+
+            .side-catalog .cat-item img {
+                width: clamp(24px, 4.5vw, 30px);
+                height: clamp(24px, 4.5vw, 30px);
+            }
+
+            .catalog-wrapper {
+                flex-direction: column;
+                gap: clamp(12px, 2vw, 16px);
+            }
+
+            .catalog-display {
+                width: 100%;
+                min-height: clamp(220px, 35vh, 300px);
+                border-radius: 8px;
+            }
+
+            .catalog-panel {
+                padding: clamp(8px, 1.5vw, 12px);
+            }
+
+            .car-card {
+                border-radius: 10px;
+            }
+
+            .car-card img {
+                height: clamp(100px, 25vw, 140px);
+                border-radius: 10px 10px 0 0;
+            }
+
+            .car-card h5 {
+                font-size: clamp(12px, 2vw, 14px);
+                margin: clamp(6px, 1vw, 8px) 0 0 0;
+            }
+
+            .car-card p {
+                font-size: clamp(11px, 1.6vw, 13px);
+                margin: clamp(3px, 0.8vw, 6px) 0;
+            }
+
+            .about-img {
+                width: 100% !important;
+                margin-right: 0 !important;
+            }
+
+            .about-img:nth-child(2) {
+                display: none;
+            }
+
+            .row.g-4>div {
+                min-width: 100%;
+            }
+
+            footer {
+                padding: clamp(16px, 3vw, 20px) clamp(12px, 2.5vw, 16px);
+                font-size: clamp(11px, 1.6vw, 12px);
+            }
+        }
+
+        /* Small Mobile (481px - 640px) */
+        @media (min-width: 481px) and (max-width: 640px) {
+            h1 {
+                font-size: clamp(24px, 5.5vw, 36px);
+            }
+
+            h3 {
+                font-size: clamp(17px, 3.8vw, 22px);
+            }
+
+            section {
+                padding: clamp(24px, 5vw, 32px) clamp(12px, 2.5vw, 18px);
+            }
+
+            .side-catalog {
+                margin-bottom: clamp(12px, 2vw, 16px);
+                padding: clamp(8px, 1.5vw, 10px);
+            }
+
+            .side-catalog .cat-item {
+                flex: 0 0 auto;
+                margin-right: clamp(8px, 1.5vw, 10px);
+                padding: clamp(8px, 1.5vw, 10px);
+            }
+
+            .car-card h5 {
+                font-size: clamp(13px, 2.2vw, 15px);
+            }
+
+            .col-md-6 {
+                flex: 0 0 100% !important;
+                max-width: 100% !important;
+            }
+        }
+
+        /* Tablet (641px - 992px) */
+        @media (min-width: 641px) and (max-width: 992px) {
+            h1 {
+                font-size: clamp(28px, 5.5vw, 40px);
+            }
+
+            h3 {
+                font-size: clamp(18px, 4vw, 24px);
+            }
+
+            section {
+                padding: clamp(28px, 6vw, 40px) clamp(16px, 3vw, 24px);
+            }
+
+            .hero {
+                padding: clamp(32px, 6vw, 48px) clamp(16px, 3vw, 24px);
+            }
+
+            .catalog-wrapper {
+                flex-direction: column;
+            }
+
+            .side-catalog {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+                overflow-y: hidden;
+                max-height: auto;
+                margin-bottom: clamp(12px, 2vw, 18px);
+                padding: clamp(10px, 1.8vw, 12px);
+            }
+
+            .side-catalog .cat-item {
+                flex: 0 0 auto;
+                margin-bottom: 0;
+                margin-right: clamp(10px, 1.8vw, 14px);
+                padding: clamp(8px, 1.5vw, 10px);
+            }
+
+            .catalog-display {
+                width: 100%;
+                min-height: clamp(280px, 45vh, 420px);
+            }
+
+            .col-md-4 {
+                flex: 0 0 calc(50% - 8px) !important;
+                max-width: calc(50% - 8px) !important;
+            }
+
+            .col-md-6 {
+                flex: 0 0 100% !important;
+                max-width: 100% !important;
+            }
+
+            .row.g-4 > .col-md-4:last-child {
+                flex: 0 0 100% !important;
+                max-width: 100% !important;
+            }
+
+            .feature-box {
+                padding: clamp(16px, 2.5vw, 20px);
+            }
+        }
+
+        /* Tablet Landscape (993px - 1200px) */
+        @media (min-width: 993px) and (max-width: 1200px) {
+            h1 {
+                font-size: clamp(32px, 5vw, 44px);
+            }
+
+            h3 {
+                font-size: clamp(20px, 3.8vw, 26px);
+            }
+
+            section {
+                padding: clamp(32px, 6vw, 44px) clamp(18px, 3vw, 26px);
+            }
+
+            .catalog-wrapper {
+                flex-direction: row;
+            }
+
+            .side-catalog {
+                width: clamp(100px, 14vw, 130px);
+                max-height: clamp(300px, 45vh, 480px);
+                display: flex;
+                flex-direction: column;
+                margin-bottom: 0;
+            }
+
+            .side-catalog .cat-item {
+                flex: 1;
+                margin-right: 0;
+                margin-bottom: clamp(6px, 1vw, 8px);
+                justify-content: flex-start;
+            }
+
+            .col-md-4 {
+                min-width: 0;
+            }
+
+            .feature-box {
+                padding: clamp(18px, 2.8vw, 22px);
+            }
+        }
+
+        /* Large Desktop (1201px - 1399px) */
+        @media (min-width: 1201px) and (max-width: 1399px) {
+            h1 {
+                font-size: clamp(36px, 5vw, 48px);
+            }
+
+            h3 {
+                font-size: clamp(22px, 3.5vw, 28px);
+            }
+
+            section {
+                padding: clamp(40px, 6vw, 50px) clamp(20px, 3vw, 28px);
+            }
+
+            .catalog-wrapper {
+                flex-direction: row;
+            }
+
+            .side-catalog {
+                flex-direction: column;
+                width: clamp(110px, 12vw, 140px);
+            }
+
+            .side-catalog .cat-item {
+                flex: none;
+            }
+
+            .feature-box {
+                padding: clamp(20px, 2.8vw, 24px);
+            }
+        }
+
+        /* Extra Large Desktop (1400px+) */
+        @media (min-width: 1400px) {
+            h1 {
+                font-size: clamp(42px, 4.5vw, 56px);
+                line-height: 1.15;
+            }
+
+            h3 {
+                font-size: clamp(26px, 3.2vw, 32px);
+            }
+
+            h5 {
+                font-size: clamp(16px, 1.8vw, 20px);
+            }
+
+            p {
+                font-size: clamp(15px, 1.6vw, 18px);
+                line-height: 1.7;
+            }
+
+            section {
+                padding: clamp(48px, 6vw, 64px) clamp(24px, 3vw, 32px);
+            }
+
+            .hero {
+                padding: clamp(48px, 7vw, 72px) clamp(24px, 3vw, 32px);
+            }
+
+            .feature-box {
+                padding: clamp(24px, 3vw, 32px);
+            }
+
+            .feature-box img {
+                width: clamp(54px, 6vw, 64px);
+            }
+
+            .side-catalog {
+                width: clamp(140px, 14vw, 160px);
+            }
+
+            .car-card h5 {
+                font-size: clamp(16px, 2vw, 20px);
+            }
+
+            .car-card img {
+                height: clamp(140px, 25vw, 220px);
+            }
+        }
+
+        /* Touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .car-card,
+            .feature-box,
+            .side-catalog .cat-item {
+                transition: none;
+            }
+
+            .side-catalog .cat-item:active {
+                background: rgba(212, 47, 47, 0.12);
+            }
+
+            .car-card:active {
+                transform: translateY(-6px);
+            }
+
+            .feature-box:active {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* High DPI screens */
+        @media (min-resolution: 2dppx) {
+            body {
+                -webkit-font-smoothing: subpixel-antialiased;
+            }
+        }
+
+        /* Landscape orientation tweaks */
+        @media (orientation: landscape) and (max-height: 600px) {
+            section {
+                padding: clamp(16px, 3vw, 24px) clamp(12px, 3vw, 20px);
+            }
+
+            .hero {
+                padding: clamp(16px, 2.5vw, 24px) clamp(12px, 3vw, 20px);
+            }
+
+            .note-ribbon {
+                font-size: clamp(10px, 1.5vw, 12px);
+                padding: clamp(6px, 1vw, 8px) clamp(10px, 2vw, 12px);
+            }
+
+            .hero .row {
+                gap: clamp(12px, 2vw, 16px);
+                align-items: center;
+            }
+
+            .hero h1 {
+                font-size: clamp(24px, 4vw, 36px);
+                margin-bottom: clamp(8px, 1vw, 12px);
+            }
+
+            .hero p {
+                font-size: clamp(12px, 1.6vw, 14px);
+                margin: clamp(4px, 1vw, 6px) 0;
+            }
+
+            .floaty {
+                padding: clamp(8px, 1vw, 12px);
+            }
+
+            .floaty img {
+                width: clamp(140px, 60vw, 220px);
+            }
+
+            .feature-box {
+                padding: clamp(12px, 1.5vw, 16px);
+                margin-bottom: clamp(8px, 1vw, 12px);
+            }
+
+            .catalog-display {
+                min-height: clamp(200px, 35vh, 300px);
+            }
+        }
+    </style>
+</head>
+
+<body style="overflow-x: hidden;">
+
+    <!-- <div class="note-ribbon">NOTE! Red & White Theme Active</div> -->
+
+    <!--  NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold"><img
+                    src="./freepik__hoyat-globals-logo-premium-red-car-silhouette-embl__58826.jpeg" alt="Logo"
+                    class="rounded-pill" width="60px"> Ho'yat Globals</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto me-4">
+                    <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#fleet" class="nav-link">Fleet</a></li>
+                    <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                </ul>
+
+                <a href="cat.html" class="btn-login fw-bold">SHOP</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <h1>YOUR JOURNEY<br><span class="accent"> STARTS HERE</span></h1>
+                    <p>We specialize in premium vehicles built for performance, comfort, and class. From high-end SUVs
+                        to executive sedans, Ho'yat Globals delivers a tailored buying experience for those who want
+                        more than just a car.</p>
+
+                    <div class="mt-3">
+                        <!-- <a class="btn btn-outline-primary me-2 fw-bold" href="#fleet" -->
+                            <!-- style="color:var(--accent);border-color:var(--accent)">Explore Fleet</a> -->
+                        <a class="btn btn-primary me-2 fw-bold" href="#services"
+                            style="background:var(--accent);border:none">Our Services</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center" data-aos="fade-left" data-aos-delay="200">
+                    <div class="shadow-sm p-3 rounded floaty" style="display:inline-block;">
+                        <img src="./car/IMG_5074.JPG" alt="hero" class="rounded-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  WHY CHOOSE US -->
+    <section class="py-5">
+        <div class="container">
+            <h3 class="text-center">Why Choose Ho'yat Globals</h3>
+
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-box text-center">
+                        <img src="./streamline-freehand--tag-sale-price.svg" class="rounded-4" alt="Pricing"><br>
+                        <h5>Affordable Pricing</h5>
+                        <p class="text-muted">Top-tier vehicles at competitive rates.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-box text-center">
+                        <img src="./guidance--time.svg" class="rounded-4" alt="Support"><br>
+                        <h5>24/7 Support</h5>
+                        <p class="text-muted">We're available anytime you need us.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-box text-center">
+                        <img src="./fluent--premium-12-filled.svg" class="rounded-4" alt="Fleet"><br>
+                        <h5>Premium Fleet</h5>
+                        <p class="text-muted">Choose from a collection of luxurious vehicles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  PREMIUM FLEET with side-scroll catalog -->
+    <section id="fleet">
+        <div class="container">
+            <h3 class="text-center" data-aos="fade-down">Premium Fleet</h3>
+            <p class="text-center text-muted" data-aos="fade-down" data-aos-delay="100">Discover our collection of
+                luxury and performance vehicles. Use the side catalog to explore categories.</p>
+
+            <div class="catalog-wrapper mt-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="side-catalog" id="sideCatalog">
+                    <div class="cat-item active" data-index="0"><img src="./car/IMG_5084.JPG" alt="Sedans">Sedans</div>
+                    <div class="cat-item" data-index="1"><img src="./car/IMG_5074.JPG" alt="SUVs">SUVs</div>
+                    <div class="cat-item" data-index="2"><img src="./car/IMG_5086.JPG" alt="Sports">Sports</div>
+                    <div class="cat-item" data-index="3"><img src="./electric/2022_BYD_Seal.webp"
+                            alt="Electric">Electric</div>
+                    <!-- <div class="cat-item" data-index="4"><img src="./image/van.jpg" alt="Vans">Vans</div> -->
+                </div>
+
+                <div class="catalog-display">
+                    <div class="catalog-track" id="catalogTrack">
+                        <!-- Panel 0 - Sedans -->
+                        <div class="catalog-panel">
+                            <div class="row g-4">
+                                <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+                                    <div class="car-card">
+                                        <img src="./car/IMG_5078.JPG" alt="Mercedes AMG">
+                                        <div class="p-3">
+                                            <h5>Mercedes AMG</h5>
+                                            <p class="rating">Rating: 5.0 ⭐⭐⭐⭐⭐</p>
+                                            <a class="btn" href="#"
+                                                style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+                                    <div class="car-card">
+                                        <img src="./car/X6.webp" alt="BMW X6">
+                                        <div class="p-3">
+                                            <h5>BMW X6</h5>
+                                            <p class="rating">Rating: 5.0 ⭐⭐⭐⭐⭐</p>
+                                            <a class="btn" href="#"
+                                                style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4" data-aos="flip-left" data-aos-delay="300">
+                                    <div class="car-card">
+                                        <img src="./car/VELAR.webp" alt="Range Rover Velar">
+                                        <div class="p-3">
+                                            <h5>Range Rover Velar</h5>
+                                            <p class="rating">Rating: 5.0 ⭐⭐⭐⭐⭐</p>
+                                            <a class="btn" href="#"
+                                                style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 1 - SUVs -->
+                        <div class="catalog-panel">
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="car-card">
+                                        <img src="./car/IMG_5103.JPG" alt="SUV 1">
+                                        <div class="p-3">
+                                            <h5>Luxury SUV</h5>
+                                            <p class="rating">Rating: 4.9 ⭐⭐⭐⭐✩</p>
+                                            <a class="btn" href="#"
+                                                style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="car-card">
+                                        <img src="./car/IMG_5074.JPG" alt="SUV 2">
+                                        <div class="p-3">
+                                            <h5>Executive SUV</h5>
+                                            <p class="rating">Rating: 5.0 ⭐⭐⭐⭐⭐</p>
+                                            <a class="btn" href="#"
+                                                style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2 - Sports -->
+                        <div class="catalog-panel">
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="car-card">
+                                        <img src="./car/IMG_5086.JPG" alt="Sports 1">
+                                        <div class="p-3">
+                                            <h5>Sport Coupe</h5>
+                                            <p class="rating">Rating: 5.0 ⭐⭐⭐⭐⭐</p>
+                                            <a class="btn" href="#"
+                                                style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3 - Electric -->
+                        <div class="catalog-panel">
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="car-card">
+                                        <img src="./electric/2022_BYD_Seal.webp" alt="Electric 1">
+                                        <div class="p-3">
+                                            <h5>Electric Sedan</h5>
+                                            <p class="rating">Rating: 4.8 ⭐⭐⭐⭐</p>
+                                            <a class="btn" href="#"
+                                                style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 4 - Vans -->
+                        <!-- <div class="catalog-panel">
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="car-card">
+                                        <img src="./image/van1.jpg" alt="Van 1">
+                                        <div class="p-3">
+                                            <h5>Passenger Van</h5>
+                                            <p class="rating">Rating: 4.6 ⭐⭐⭐⭐</p>
+                                            <a class="btn" href="#" style="background:var(--accent);color:#fff;border-radius:8px;display:block;text-align:center;padding:8px 12px;text-decoration:none;width:100%">SHOP</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="cat.html" class="btn"
+                    style="background:transparent;border:2px solid var(--accent);color:var(--accent);padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600">View
+                    All</a>
+            </div>
+        </div>
+    </section>
+
+    <!--  SERVICES -->
+    <section id="services">
+        <div class="container">
+            <h3 class="text-center" data-aos="fade-down">Services</h3>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-box feature-box">
+                        <h5>Automobile Services</h5>
+                        <ul class="mt-3 text-muted">
+                            <li>Car Sales</li>
+                            <li>Chauffeur Service</li>
+                            <li>Corporate & Escort Rentals</li>
+                            <li>Luxury Event Rentals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  ABOUT -->
+    <section>
+        <div class="container">
+            <h3 class="text-center" data-aos="fade-down">About Ho'yat Globals</h3>
+
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-right" data-aos-delay="100">
+                    <p>
+                        At Ho’yat Globals, we believe buying a car should be a seamless, transparent, and exciting
+                        experience. As a trusted automotive dealership, we are committed to delivering high-quality
+                        vehicles, exceptional customer service, and a buying process built on honesty and reliability.
+
+                        We offer a diverse selection of cars from sleek sedans and luxury SUVs to durable trucks and
+                        affordable everyday options carefully inspected to ensure top performance and long-lasting
+                        value. Whether you’re purchasing your first car or upgrading to your dream ride, our team is
+                        here to guide you every step of the way.
+                    </p>
+                </div>
+
+                <div class="col-md-6 d-flex gap-3" data-aos="fade-left" data-aos-delay="200">
+                     <!-- <img src="./freepik__generate-an-image-of-a-car-show-displaying-a-lot-o__95980.png" class="about-img rounded-3" style="width:50%;height:auto">  -->
+                     <!-- <img src="./freepik__generate-an-image-of-a-lot-of-fansy-indoor-car-fle__95981.png" class="about-img rounded-3" style="width:50%;height:auto">  -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  RATINGS & FEEDBACK -->
+    <section id="feedback" style="background: linear-gradient(180deg, #fffefe 0%, #fff 100%);">
+        <div class="container">
+            <h3 class="text-center" data-aos="fade-down">Customer Ratings & Feedback</h3>
+            <p class="text-center text-muted" data-aos="fade-down" data-aos-delay="100">See what our satisfied customers have to say about Ho'yat Globals</p>
+
+            <div class="feedback-wrapper mt-4" id="feedbackWrapper" data-aos="fade-up" data-aos-delay="200">
+                <!-- Feedback cards will be dynamically loaded here -->
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="#" class="btn"
+                    style="background:transparent;border:2px solid var(--accent);color:var(--accent);padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600">Submit Your Feedback</a>
+            </div>
+        </div>
+    </section>
+
+    <!--  CONTACT -->
+    <section>
+        <div class="container">
+            <h3 class="text-center" data-aos="fade-down">Get in Touch</h3>
+
+          
+                     <!-- contact card -->
+            <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="contact-box feature-box">
+                    <h5 style="margin-bottom: clamp(16px, 2.5vw, 24px);">Contact Information</h5>
+                    
+                    <div class="contact-info">
+                        <!-- Email -->
+                        <div class="contact-item">
+                            <!-- <div class="contact-icon"></div> -->
+                            <div class="contact-details">
+                                <h6>Email Address</h6>
+                                <a href="mailto:info@hoyatglobals.com" style="color: #111827; text-decoration: none; word-break: break-all;">tayo.oyaniyi@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="contact-item">
+                            <!-- <div class="contact-icon">📱</div> -->
+                            <div class="contact-details">
+                                <h6>Phone Number</h6>
+                                <a href="tel:+2348053959568" style="color: #111827; text-decoration: none;">+234 805 395 9568</a>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="contact-item">
+                            <!-- <div class="contact-icon">📍</div> -->
+                            <div class="contact-details">
+                                <h6>Address</h6>
+                                <p>Ibadan, Nigeria<br>Office Hours: 8:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="contact-links">
+                        <a href="https://wa.me/2348053959568" class="contact-link-btn" target="_blank">
+                             WhatsApp
+                        </a>
+                        
+                    </div>
+                </div>
+            </div> 
+        </div>
+        </div>
+    </section>
+
+    <!--  FOOTER -->
+    <footer>
+        &copy; 2025 Ho'yat Globals. All Rights Reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: false,
+            mirror: true,
+            offset: 120
+        });
+
+        // keep navbar shadow on scroll
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+        });
+
+        // Catalog switching logic
+        const items = document.querySelectorAll('.side-catalog .cat-item');
+        const track = document.getElementById('catalogTrack');
+        items.forEach(it => {
+            it.addEventListener('click', () => {
+                items.forEach(x => x.classList.remove('active'));
+                it.classList.add('active');
+                const idx = Number(it.dataset.index || 0);
+                track.style.transform = `translateX(-${idx * 100}%)`;
+            });
+        });
+
+        // allow side catalog to be draggable horizontally on small screens
+        const side = document.getElementById('sideCatalog');
+        let isDown = false, startX, scrollLeft;
+        side.addEventListener('mousedown', (e) => { isDown = true; side.classList.add('active'); startX = e.pageX - side.offsetLeft; scrollLeft = side.scrollLeft });
+        side.addEventListener('mouseleave', () => { isDown = false; side.classList.remove('active') });
+        side.addEventListener('mouseup', () => { isDown = false; side.classList.remove('active') });
+        side.addEventListener('mousemove', (e) => { if (!isDown) return; e.preventDefault(); const x = e.pageX - side.offsetLeft; const walk = (x - startX) * 2; side.scrollLeft = scrollLeft - walk });
+
+        // Feedback/Testimonials Data
+        const feedbackData = [
+            {
+                name: 'Ahmed Hassan',
+                title: 'Business Executive',
+                rating: 5,
+                feedback: 'Excellent service! The team at Ho\'yat Globals made my car buying experience smooth and transparent. Highly recommended for anyone looking for premium vehicles.',
+                date: 'March 2026',
+                avatar: '👤'
+            },
+            {
+                name: 'Zainab Abubakar',
+                title: 'Entrepreneur',
+                rating: 5,
+                feedback: 'Outstanding quality! I purchased a luxury sedan and couldn\'t be happier. The customer support was exceptional throughout the entire process.',
+                date: 'February 2026',
+                avatar: '👤'
+            },
+            {
+                name: 'Chisom Nwankwo',
+                title: 'Tech Professional',
+                rating: 4.8,
+                feedback: 'Great selection of vehicles! The electric cars are particularly impressive. Very knowledgeable staff and competitive pricing.',
+                date: 'January 2026',
+                avatar: '👤'
+            },
+            {
+                name: 'Olufemi James',
+                title: 'Marketing Manager',
+                rating: 5,
+                feedback: 'Best dealership in town! The team understood my needs perfectly and found me the ideal vehicle. Fantastic experience from start to finish.',
+                date: 'December 2025',
+                avatar: '👤'
+            },
+            {
+                name: 'Ishola Adesina',
+                title: 'Real Estate Developer',
+                rating: 4.9,
+                feedback: 'Professional, reliable, and trustworthy. I\'ve recommended Ho\'yat Globals to all my friends. Their inventory is top-notch!',
+                date: 'November 2025',
+                avatar: '👤'
+            },
+            {
+                name: 'Akinjide Olatunji',
+                title: 'Financial Consultant',
+                rating: 5,
+                feedback: 'Exceptional service from start to finish. The financing options were flexible and the entire team was very helpful. Would definitely buy again!',
+                date: 'October 2025',
+                avatar: '👤'
+            },
+            {
+                name: 'Ali Yusuf',
+                title: 'Business Owner',
+                rating: 4.8,
+                feedback: 'Amazing collection of cars! The team\'s expertise and patience helped me choose the perfect vehicle for my family. Truly outstanding!',
+                date: 'September 2025',
+                avatar: '👤'
+            }
+        ];
+
+        // Render feedback cards
+        function renderFeedback() {
+            const feedbackWrapper = document.getElementById('feedbackWrapper');
+            feedbackWrapper.innerHTML = '';
+
+            feedbackData.forEach((feedback, index) => {
+                const stars = '⭐'.repeat(Math.floor(feedback.rating)) + (feedback.rating % 1 !== 0 ? '✮' : '');
+                const feedbackCard = `
+                    <div class="feedback-card" data-aos="fade-up" data-aos-delay="${index * 50}">
+                        <div class="feedback-header">
+                            <div class="feedback-avatar">${feedback.avatar}</div>
+                            <div class="feedback-info">
+                                <h5>${feedback.name}</h5>
+                                <p class="feedback-title">${feedback.title}</p>
+                            </div>
+                        </div>
+                        <p class="feedback-rating">${stars} ${feedback.rating}</p>
+                        <p class="feedback-text">"${feedback.feedback}"</p>
+                        <div class="feedback-footer">
+                            <span>${feedback.date}</span>
+                            <span style="color:var(--accent);font-weight:600;">✓ Verified</span>
+                        </div>
+                    </div>
+                `;
+                 feedbackWrapper.innerHTML += feedbackCard;
+            });
+
+            // Reinitialize AOS for new elements
+            if (window.AOS) {
+                AOS.refresh();
+            }
+        }
+
+        // Load feedback on page ready
+        document.addEventListener('DOMContentLoaded', renderFeedback);
+    </script>
+
+</body>
+
+</html>
